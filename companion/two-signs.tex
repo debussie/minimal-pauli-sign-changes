@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{researchdesk}
+\usepackage[unicode]{hyperref}
+\colorlet{ink}{RDNavy}
+\colorlet{accent}{RDTeal}
+\hypersetup{pdfkeywords={Quantum information},pdftitle={Minimal Pauli sign changes for deterministic magic extraction},
+ pdfauthor={Kenny Choi}}
+\title{Minimal Pauli sign changes for\\deterministic magic extraction}
+\author{Kenny Choi}
+\RDShortTitle{Minimal Pauli sign changes}
+\RDVersion{v1.0.0}
+\RDBylineNote{Independent researcher}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcommand{\sheet}[2]{\clearpage
+  \pdfbookmark[1]{#2}{page\thepage}\section*{#2}}
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\proj}[1]{|#1\rangle\langle #1|}
+\newcommand{\pa}{\mathcal P_n}
+\newcommand{\st}{\mathcal S_n}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\pdfbookmark[1]{Statement and scope}{opening}
+\maketitle
+\begin{abstract}
+Can a stabilizer mixture and a state that yields a pure magic qubit agree on the
+magnitude of every labeled Pauli expectation? We construct such a pair on three
+qubits. Exactly two signs differ, yet the spectra and all proper
+marginals agree. We prove that both numbers are minimal under finite stabilizer
+protocols that succeed with certainty. The lower bounds use only the magnitude
+constraint. They follow by reducing the occupied branches to logical qubits
+and analyzing how a sign reversal acts on each code. Product Bell measurements
+on two independent copies give the same distribution for the two states.
+
+\end{abstract}
+
+\section*{1\quad What do the signs tell us?}
+Fix the axes and write $r_P(A)=\tr(PA)$ for $P\in\pa=\{I,X,Y,Z\}^{\otimes n}$.
+A free state belongs to $\st$, the convex hull of pure stabilizer projectors.
+For one qubit this is the octahedron $\|t\|_1\le 1$ in Bloch coordinates,
+the convex hull of the six signed unit axes. A nonfree state has magic.
+
+A finite stabilizer protocol uses Clifford unitaries, stabilizer ancillas,
+Pauli measurements, classical randomness and feed-forward, and discarding.
+There is no nonfree catalyst. We keep every outcome. A fixed pure output means
+that the unconditional output is exactly that state.
+
+\begin{RDHighlight}
+\lead{Theorem 1\quad Two sharp minima.}
+Let $S,R$ be $n$-qubit density operators with $S\in\st$ and
+$|r_P(S)|=|r_P(R)|$ for every $P\in\pa$. If a finite stabilizer protocol
+takes $R$ to a fixed pure nonfree qubit with certainty, then
+\[
+ n\ge 3\qquad\text{and}\qquad
+ \#\{P\in\pa:r_P(S)r_P(R)<0\}\ge 2 .
+\]
+One pair attains both bounds with target Bloch vector $(1/2,\sqrt3/2,0)$.
+\end{RDHighlight}
+
+The necessity statements hold for every pure nonfree target. We establish joint attainment only
+for the target displayed above. Zero coordinates never count as
+changes. There is no assumption about spectra or marginals in either bound.
+
+Wei et al.~\cite[Thm.~1]{wei} recover a resource by reading a classical label
+and undoing a Clifford. We ask when this encoding can share all the above
+magnitudes with a physical free state. Related questions concern Pauli sign
+constraints~\cite{graph}, flat magnitudes~\cite{flat} and the detection of
+magic with limited observables~\cite{detect}. Here all labels are available,
+including words with identities.
+
+\lead{Why certainty matters.}
+A successful outcome alone can hide a failure on the other branches.
+On two qubits the magnitudes fix the probability-weighted sum of Bloch
+one-norms for a given two-branch code measurement. A single sign reversal in any dimension forces a different
+constraint, a lower bound on the rank of the input. Sections~3 and~4 use these
+facts to rule out smaller pairs. Appendix~A shows how two qubits and one
+reversal suffice if a protocol may fail.
+
+\sheet{Attainment by a pair of states}{2\quad The three-qubit pair}
+Use two computational flag qubits followed by a data qubit. Write
+$E_j=\proj{j}$ for a flag projector in binary order, $j=0,1,2,3$, and put
+$X_+=(I+X)/2$, $Y_+=(I+Y)/2$. Set
+\[
+ a=\frac{1}{3+\sqrt3},\qquad b=\sqrt3\,a,\qquad 3a+b=1.
+\]
+Start with two block diagonal operators
+\begin{align}
+ S_0&=a(E_0+E_1+E_2)\otimes X_+ + bE_3\otimes Y_+ ,\label{eq:s}\\
+ R_0&=S_0-\tfrac14 I\otimes I\otimes(3aX+bY).\label{eq:r}
+\end{align}
+The first is a mixture of product stabilizer states with
+$r_{IIX}(S_0)=3a$ and $r_{IIY}(S_0)=b$. Since $\tr(PQ)=8\delta_{PQ}$
+for these three-qubit words, the subtraction reverses exactly these two
+expectations. It preserves the trace of every block.
+
+\subhead{Why these weights work}
+Write a block as $(wI+xX+yY+zZ)/2$. Its trace is $w$ and the subtraction
+changes $(x,y)$ by $-(3a,b)/2$. The table lists the \emph{normalized}
+coordinates. All $z$ coordinates vanish.
+\begin{RDTable}
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{lcccc}
+\RDTableHead
+Flags & Weight & $S_0$ & $R_0$ & After correction on $R_0$\\\hline
+$00,01,10$ & $a$ each & $(1,0)$ & $(-1/2,-\sqrt3/2)$ & $(1/2,\sqrt3/2)$ \\
+$11$ & $b$ & $(0,1)$ & $(-\sqrt3/2,1/2)$ & $(1/2,\sqrt3/2)$\\\hline
+\end{tabular}
+\end{RDTable}
+Indeed, unit length in the first three blocks requires $a^2+b^2=4a^2$,
+and the last requires $9a^2+b^2=4b^2$. Both give $b=\sqrt3\,a$ for positive
+weights. Thus each block is positive of rank one and both spectra are
+$(b,a,a,a,0,0,0,0)$.
+
+Read the flags, rotate by $+\pi/2$ around $Z$ on $11$ alone, then apply $Z$
+on every branch. The rotation sends $(x,y)$ to $(-y,x)$. The common output
+on $R_0$ has Bloch one-norm $(1+\sqrt3)/2>1$. Before decoding, the unconditioned
+data vector is $(-3a,-b,0)$, of one-norm one. This is the one-way setting of
+\cite[Eq.~(1)]{wei}.
+
+\subhead{Moving the two signs to full support}
+Apply the same two CNOTs to each operator, with the data controlling each
+flag in turn. Call the resulting states $S$ and $R$. The Clifford preserves
+freeness of $S$ and sends $IIX,IIY$ to $XXX,XXY$. Each difference term now
+has zero partial trace over any site, so all six nonempty proper marginals
+agree. Undo both gates before decoding.
+
+The states are separable before these gates. Afterwards, partial transpose
+on the data moves the coherence between $\ket{110}$ and $\ket{001}$, which
+came from flag $11$, to the span of $\ket{111}$ and $\ket{000}$.
+The corresponding diagonal entries are $a/2$ and $a/2$, and the coherence
+has modulus $b/2$. The eigenvalue $(a-b)/2<0$ shows entanglement across
+this cut for both states.
+
+\sheet{Reduction to logical qubits}{3\quad What certainty forces on each branch}
+A stabilizer code is the common $+1$ eigenspace of commuting signed Pauli
+checks. With $n-k$ independent checks it encodes $k$ qubits. By a Clifford
+change of frame the checks become $Z$ operators on fixed qubits, leaving $k$
+unconstrained qubits. This follows by sending one check to $Z$ on the first
+site, clearing that site from the remaining generators and iterating. A
+nonidentity Pauli word can be sent to a single $Z$ by local axis changes, CNOTs
+and swaps.
+
+Measuring the checks of any one code on a free state and conditioning on an
+outcome of positive probability leaves a free state. For a pure stabilizer input, a Pauli
+measurement either has a fixed outcome or replaces an anticommuting generator
+after the other generators are made to commute with the measured word.
+Mixtures follow by conditioning their weights. Clifford decoding and partial
+trace preserve freeness as well. For the latter, one can measure the discarded
+qubits in the computational basis and forget the results.
+
+\subhead{A simultaneous reduction}
+Reichardt~\cite[Lemma~1]{reichardt} and Liu et al.~\cite[Thm.~2]{triangle}
+treat extraction of a nonfree qubit with postselection. We need control of
+every occupied branch. Call a projector $Q$ occupied when $\tr(QR)>0$.
+
+\lead{Lemma 2.}
+Under the extraction hypothesis of Theorem~1 there are mutually orthogonal
+rank-two stabilizer projectors $Q_1,\ldots,Q_\ell$, all occupied, such that
+$\sum_i\tr(Q_iR)=1$. In each code the normalized compression of $R$ is a pure
+nonfree logical qubit. The codes may use different checks.
+
+\lead{Proof.}
+By Heimendahl, Heinrich and Gross~\cite[Thm.~4, Eq.~(25)]{hhg}, the channel
+is a convex combination of channels of the form
+\begin{equation}
+ A\longmapsto\sum_j \tr_E\!\left[
+ U_j(P_j A P_j\otimes\proj{0^r})U_j^\dagger\right],
+ \label{eq:normal}
+\end{equation}
+with orthogonal stabilizer code projectors $P_j$ resolving the input identity
+and Clifford unitaries $U_j$. The projectors need not arise from a single
+syndrome measurement \cite[Remark~2]{hhg}. A pure output is extreme. Fix any
+positive-weight component. Every occupied branch in it gives that same
+output after normalization. A rank-one stabilizer projector cannot be occupied,
+since its conditional state would be free.
+
+Choose distinct output axes $A,B$ with nonzero expectations. A nonfree qubit
+has at least two. On an occupied branch put
+\[
+ \widehat A=U_j^\dagger(A\otimes I_E)U_j,\qquad
+ \widehat B=U_j^\dagger(B\otimes I_E)U_j .
+\]
+Both Paulis commute with every branch check, including the ancillary checks.
+Indeed, conjugation by a check fixes the conditional state but would negate
+the expectation of any anticommuting Pauli. In a code frame both pullbacks
+have only $I$ or $Z$ on the fixed positions. Those factors act by signs,
+so the logical Paulis still anticommute. Restriction preserves products,
+including the third axis $-i\widehat A\widehat B$.
+
+A logical Clifford sends the first restriction to $Z_1$. The second then
+has $X$ or $Y$ there. A phase gate if needed and controlled Paulis from that
+site clear the extra factors while preserving $Z_1$. Pauli corrections fix
+signs. All three expectations therefore agree with the output up to a
+Clifford choice of axes, even if the third expectation vanishes.
+
+This logical qubit has a pure marginal $\proj{\psi}$. Its orthogonal outcome
+has probability zero, so positivity confines the state to
+$\ket{\psi}\otimes\mathcal H_{\rm rest}$. The conditional input therefore
+factors. Resolving the other logical qubits in a computational basis adds
+commuting input checks and leaves rank-two codes. The ancillas contributed
+no logical positions. Keeping the occupied refinements of every branch
+preserves all probability and orthogonality.\hfill$\square$
+
+\sheet{Proof of the lower bounds}{4\quad Why neither number can decrease}
+\subhead{At most two input qubits}
+For one qubit, matching magnitudes preserve the Bloch one-norm, so a free
+partner forces $R$ to be free. For two qubits take any occupied rank-two code
+from Lemma~2. Its orthogonal complement has rank two and is the opposite
+eigenspace of the same check. Any other occupied code must fill this
+complement. Only this argument needs a shared check.
+
+Conjugate the check to $ZI$ by a common Clifford, which permutes the labeled
+magnitudes in both states alike. Within either eigenspace the resulting
+data axes and the logical axes of Lemma~2 differ at most by a signed
+permutation. For either transformed state $A$ let $u_+$ and
+$u_-$ denote the unnormalized data Bloch vectors after reading the first qubit.
+For $B=X,Y,Z$ their components are $(r_{IB}(A)\pm r_{ZB}(A))/2$. Hence
+\begin{equation}
+ L(A):=\|u_+\|_1+\|u_-\|_1
+ =\sum_{B=X,Y,Z}\max\{|r_{IB}(A)|,|r_{ZB}(A)|\}.
+ \label{eq:norm}
+\end{equation}
+This uses $|x+y|+|x-y|=2\max(|x|,|y|)$. A free branch contributes at most
+its probability to $L$, while a nonfree branch contributes strictly more.
+Empty outcomes contribute zero, even if the empty outcomes differ between
+states. Thus $L(S)\le1<L(R)$, contradicting equality in \eqref{eq:norm}.
+
+\subhead{One sign at any input size}
+Zero changes imply $R=S$ by Pauli completeness. For a single change, Pauli
+expansion gives $R-S=cP$ with $c>0$ and a signed nonidentity Pauli $P$.
+Write $d=2^n$. On the positive eigenspace of $P$, the quadratic form of
+$R$ is at least $c$ times the squared norm. This $d/2$-dimensional
+space meets $\ker R$ only at zero, so $\rk R\ge d/2$.
+
+\lead{No unused space.}
+Write $R_i=Q_i R Q_i$ and $S_i=Q_i S Q_i$ on the codes of Lemma~2.
+Every vector in the kernel of a diagonal compression of $R$ has expectation
+zero and hence lies in $\ker R$, since $R\ge0$. The unused orthogonal
+complement also has zero weight. Each $R_i$ has rank one. Counting one
+kernel direction per occupied code and $d-2\ell$ unused directions gives
+\[
+ d/2\le\rk R\le\ell\le d/2 .
+\]
+The occupied codes therefore partition the input space. This argument allows
+coherence between them.
+
+\lead{Restrictions of the flipped word.}
+On each code $P$ compresses to zero if it anticommutes with a check.
+Otherwise it preserves the code and restricts to a signed identity or a signed
+logical axis. Zero would give $S_i=R_i$, impossible since the former would be
+free after normalization by conditioning on its checks. A positive identity would give $R_i=S_i+cI$
+of rank two. Negative identity is then impossible because the compression
+traces sum to $\tr P=0$. Only logical axes remain.
+
+\lead{Purity forces a contradiction.}
+Thus $R_i,S_i$ have equal traces and the off-diagonal blocks of $R,S$ agree.
+Equal magnitudes imply equal purity by $\tr(A^2)=d^{-1}\sum_B r_B(A)^2$,
+summing over $\pa$. Cancelling the off-diagonal contributions gives
+\[
+ \sum_i\tr(S_i^2)=\sum_i\tr(R_i^2)=\sum_i(\tr S_i)^2 .
+\]
+For $S_i\ge0$, $\tr(S_i^2)\le(\tr S_i)^2$, so equality holds term by term.
+Each $S_i$ thus has rank one at positive trace. The two
+normalized logical vectors have unit length and differ in just one coordinate.
+Their absolute coordinates coincide. Thus both are free, contradicting Lemma~2. Section~2 gives equality.\hfill$\square$
+
+\sheet{Measurement consequences}{5\quad What measurements distinguish}
+\subhead{A product Bell measurement misses both signs}
+Measure corresponding sites of two independent copies in the Bell basis. Equivalently, measure the commuting
+generators $X_j\otimes X_j$ and $Z_j\otimes Z_j$ across the copies. For
+$A\otimes A$ the expectation of any product of generators is
+$\pm r_P(A)^2$ for a known sign, since the product equals $\pm P\otimes P$.
+These moments determine the joint law by expanding the outcome projectors
+$\prod_k[(I+s_k G_k)/2]$ with signs $s_k$ and generators $G_k$.
+Thus the entire distribution is identical for $S\otimes S$ and $R\otimes R$.
+
+Conditioning on past outcomes gives the same conclusion for adaptive repetitions
+on fresh pairs with identical Clifford preprocessing on the two copies. For context,
+Haug and Tarabunga use Bell measurements to estimate Pauli moments
+\cite[Alg.~1]{haug}. Vono et al.~\cite[Prop.~1]{vono} reproduce the Bell
+statistics of two copies of a CCZ state by correlating the choices of free
+states across copies. Our free input factors across copies.
+
+One signed setting already distinguishes the two preparations statistically.
+The mean of $XXX$ is $3a$ on $S$ and $-3a$ on $R$. Neither value by itself
+certifies magic, as a mixture of product $X$ eigenstates can realize any
+mean in $[-1,1]$.
+
+\subhead{Testing the free hypothesis}
+After decoding, choose $X$ or $Y$ uniformly and count a success on $+1$.
+For an output with Bloch vector $(x,y,z)$ the probability is
+$p=1/2+(x+y)/4$. Thus $p\le 3/4$ on free inputs. On $S$ the first three
+flags yield $-X$ eigenstates and the last yields $+X$, so $p_S=\sqrt3/4$.
+On $R$ we have $p_R=(5+\sqrt3)/8$.
+
+Assume trusted operations, fresh settings and complete reporting. Choose one
+design in advance and reject at $k$ or more successes. Entries are rounded
+binomial tails $\sum_{j=k}^N\binom Nj p^j(1-p)^{N-j}$.
+\begin{RDTable}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{rrcc}
+\RDTableHead
+Trials $N$ & Threshold $k$ & Free tail at $3/4$ & Power at $p_R$\\\hline
+256 & 209 & 0.00719718 & 0.88071309\\
+330 & 266 & 0.00965499 & 0.96424559\\\hline
+\end{tabular}
+\end{RDTable}
+Even for a jointly free input across trials, every conditional success
+probability is at most $3/4$ by stabilizer closure. Using a fresh uniform
+variable to sample each conditional success and comparing it with the same
+variable at $3/4$ proves binomial domination. Power assumes independent
+copies. If both axes tilt toward each other in their plane by $\theta\in
+[0,\pi/4]$, the free maximum becomes $1/2+(\cos\theta+\sin\theta)/4$,
+attained on $+X$. At $2^\circ$ the first free tail rises to about $0.0163$.
+
+\subhead{White noise and membership}
+For $vR+(1-v)I/8$, $0\le v\le1$, the decoded conditional one-norm at original
+weight $w$ is $vw(1+\sqrt3)/[2(vw+(1-v)/4)]$. A classical flag mixture is
+free exactly when each occupied conditional state is free. Measure the flag
+for necessity, and mix the free products with their flags for sufficiency.
+Taking $w=b$, the largest weight, gives nonmembership exactly for
+$v>1/(5-2\sqrt3)$. This tests membership only.
+
+\sheet{Appendix A\quad Heralded extraction}{A\quad Allowing a chance of failure}
+A heralded protocol can fail. Fix the successful flag in advance and allow
+only its own expectation to change sign.
+
+\subhead{A.1\quad Reversing just the flag expectation}
+Let $\rho$ be any nonfree $n$-qubit state, $d=2^n$ and
+$D_t(A)=tA+(1-t)I/d$. Define
+\[
+ t_*=\max\{t\in[0,1]:D_t(\rho)\in\st\},\qquad
+ p=\frac{t_*}{1+t_*},\qquad q=1-p .
+\]
+We have $0<t_*<1$. The free set is closed and excludes $\rho$. For sufficiently
+small $t$, the sum of absolute nonidentity coefficients $|r_P(D_t(\rho))|$
+is at most one, giving a mixture of $I/d$ and the free Pauli eigenspace
+states $(I\pm P)/d$ by Pauli expansion.
+
+Let $E$ have the eigenvalues of $\rho$ on the computational diagonal. Write
+blocks in the order of a final computational flag. Put
+\[
+ R'=p\rho\oplus qD_{t_*}(E),\qquad
+ S'=qD_{t_*}(\rho)\oplus pE .
+\]
+The spectra match by exchanging the blocks, and $S'$ is free.
+Since $p=qt_*$, $R'-S'=(p-q)(I/d)\otimes Z$. Only the flag sign reverses.
+Flag zero returns $\rho$ with probability $p$ on $R'$.
+
+For any such pair let the success probability be $s$ and $h=1-s$.
+The sign reversal exchanges flag probabilities, so the
+partner's flag-zero block is $s\rho+(h-s)I/d$. It is positive of trace $h$.
+If $h=0$, this forces $\rho=I/d$. Otherwise its normalization $D_{s/h}(\rho)$
+is free. If $s/h\ge1$, mixing it with $I/d$ would make $\rho$ free. Thus
+$s/h\le t_*$ and $s\le p$, even with flag coherences. This optimizes only
+the specified conditional output and the specified changed word.
+
+\subhead{A.2\quad Two qubits, one reversal}
+Set $r=\sqrt2-1$, $q_0=1-r$, $U=X\cos(\pi/8)+Y\sin(\pi/8)$ and
+let $T$ have Bloch vector $(1,1,0)/\sqrt2$. Consider
+\[
+ \rho_\pm=\tfrac14(II+2r\,U\otimes U\pm r^2 ZZ).
+\]
+Since $2r+r^2=1$, both are mixtures of $(II+U\otimes U)/4$ and
+$(II\pm ZZ)/4$, each separable in a product eigenbasis. Conjugating the first qubit by
+$U$ exchanges them. Both marginals are $I/2$.
+
+A CNOT from site one to two gives diagonal flag blocks on site two.
+Indeed $ZZ$ maps to $IZ$, and $U\otimes U$ acts after the gate on flag
+zero as $(X+Y)/\sqrt2$ and on flag one as $X$, by its action on basis kets.
+Thus
+\begin{align*}
+ \rho_- &\longmapsto r T\oplus q_0D_{1/\sqrt2}(X_+),\\
+ \rho_+ &\longmapsto q_0D_{1/\sqrt2}(T)\oplus r X_+ .
+\end{align*}
+By the flag argument in Section~5, the second state is free since $D_{1/\sqrt2}(T)=(X_++Y_+)/2$.
+The first yields $T$ on zero with probability $r$, attaining A.1 since
+$t_*=1/\sqrt2$. Mixing $\rho_-$ with $I/4$ at visibility $v$ gives conditional
+one-norm $2\sqrt2rv/(1-vr^2)$ on zero and a free state on one. The boundary
+is $v=1/(1+2r^2)$, with nonmembership strictly above it.
+
+\sheet{Appendix B\quad Consequences for the two-qubit pair}{B\quad Pauli support and finite-copy fidelity}
+\subhead{B.1\quad How many nonzero words?}
+The pair in A.2 uses $XX,XY,YX,YY,ZZ$. Five nonidentity words are necessary
+for opposite membership at equal spectrum and labeled magnitudes on two qubits.
+
+Represent the $m\le4$ distinct nonzero labels in $\mathbb F_2^4$ with
+symplectic commutation form and let their rank be $k$. Pauli conjugations
+give $2^k$ sign patterns by nondegeneracy. Since $m\le 2^k-1$, either
+$k=m$ and all signs are equivalent, or $k=m-1$ and a unique nonempty subset
+$C$ sums to zero. In the latter case the sign product on $C$ distinguishes
+the two orbits, and $|C|=3$ or $4$.
+
+In the anticommutation graph on $C$, every degree is even by pairing each
+vertex with the sum. A triangle, possibly with an isolated vertex, exchanges
+the two sign orbits under global transposition. The words multiply to a scalar times
+identity. Transposing that product reverses their order, incurring one minus per edge. Transposition preserves stabilizer
+mixtures by complex conjugation of stabilizer projectors.
+
+If the graph is empty, four vertices would require three independent commuting
+labels, impossible on two qubits. For a commuting triple, the normalized trace
+of $(4\rho-I)^3$ contains the signed product of its coefficients with factor
+$\pm6$. No other triple contributes. For the remaining graph, a four-cycle,
+name opposite pairs $A,C'$ and $B,D$ with respective coefficients $a,c$ and
+$b,d$. Since $AC'=\pm BD$,
+\[
+ (4\rho-I)^2=(a^2+b^2+c^2+d^2)I+2(ac\pm bd)AC'.
+\]
+The normalized fourth trace distinguishes the two sign products since $abcd\ne0$.
+
+Without spectral matching four words suffice. For
+$[II+(2/7)(\pm ZI+IX+ZX+IZ)]/4$, reading the first bit gives Bloch
+vectors $(4,0,2)/(7\pm2)$ and $(0,0,2)/(7\mp2)$. Both states are physical.
+Only the minus choice violates the octahedron on the first branch.
+
+\subhead{B.2\quad How many target copies?}
+For $N$ independent copies of $\rho_-$ from A.2, maximize the squared fidelity
+$\tr(T^{\otimes m}\rho_{\rm out})$ over all trace-preserving quantum channels taking free states
+to free states. This class includes stabilizer protocols. With
+$f=(1+1/\sqrt2)/2$ and $J\sim\mathrm{Binomial}(N,r)$, the optimum is
+\begin{equation}
+ F^*_{N,m}=\mathbb E\,f^{\max(0,m-J)} .\label{eq:fidelity}
+\end{equation}
+The maximal free overlap is $f^m$ by \cite[Thm.~5 and Cor.~3]{bravyi}.
+For a direct check, put $u=1/\sqrt2$. Each signed stabilizer element of
+weight $w$ contributes at most $2^{-m}u^w$ to the overlap of a pure
+stabilizer projector. Retain sites independently with probability $u$.
+The sum of $u^w$ over the stabilizer group is the expected number of elements
+supported on retained sites. On $l$ sites there are at most $2^l$ such
+elements by the isotropic dimension bound. Averaging gives $(1+u)^m$ as an
+upper bound on the sum. The product $X_+^{\otimes m}$ attains the overlap bound.
+
+Apply positive-order domination as in \cite[Eq.~(2)]{regula} to each flag string.
+Since $T\le D_u(T)/f$, a string with $j$ successes has normalized input bounded
+by $f^{-j}$ times a free state. Positivity gives overlap at most
+$\min(1,f^{m-j})$, even if flags are ignored. Keeping up to $m$ successes
+and filling deficits with $X_+$ attains this bound. Averaging proves
+\eqref{eq:fidelity}. For $\rho_+$ the optimum is $f^m$. At rates bounded
+away from $r$, the first optimum tends to one below $r$ and zero above it.
+Split the average at an intermediate rate and use binomial concentration.
+
+\sheet{Sources and contributions}{References}
+\begingroup
+\small
+\makeatletter\renewcommand{\section}{\@ifstar{\@gobble}{\@gobble}}\makeatother
+\begin{thebibliography}{10}
+\raggedright\setlength{\itemsep}{5pt}
+\bibitem{wei} F. Wei, R. Wang, Y. Zhang, H. Li, J. Li, F. Yan and Z.-W. Liu.
+\emph{Entirely nonlocal quantum magic without entanglement}.
+\arx{2608.25950v1}. Theorem 1 and Eq.~(1) describe the one-way encoding.
+Theorem 7 concerns a two-way embedding.
+
+\bibitem{graph} Y. Liu, A. Gasull, M. Hu, R. Zhang, F. Baccari and J. Tura.
+\emph{Graph Theoretic Approach to Quantum Nonstabilizerness}.
+\arx{2607.26154v1}.
+
+\bibitem{flat} P. Cie\'sli\'nski.
+\emph{Pauli Flat Quantum States Mimicking Maximal Magic}.
+\arx{2610.07172v2}, 30 October 2026. Definition 1.
+
+\bibitem{detect} Z. Liu and Z.-W. Liu.
+\emph{On the geometry, typicality, and detectability of quantum magic}.
+\arx{2609.03944v3}.
+
+\bibitem{reichardt} B. W. Reichardt.
+\emph{Quantum universality by state distillation}.
+\arx{quant-ph/0608085v2}. Lemma 1.
+
+\bibitem{triangle} Z. Liu, T. Haug, Q. Ye, Z.-W. Liu and I. Roth.
+\emph{Triangle Criterion: a mixed-state magic criterion with applications in distillation and detection}.
+\arx{2512.16777v2}. Theorem 2.
+
+\bibitem{hhg} A. Heimendahl, M. Heinrich and D. Gross.
+\emph{The axiomatic and the operational approaches to resource theories of magic do not coincide}.
+\arx{2011.11651v3}. Def.~1, Thm.~4, Eq.~(25) and Remark~2.
+
+\bibitem{haug} T. Haug and P. S. Tarabunga.
+\emph{Efficient witnessing and testing of magic in mixed quantum states}.
+\arx{2504.18098v1}. Algorithm 1.
+
+\bibitem{vono} F. M. Vono, V. G. Santos and A. O. N. de Toledo.
+\emph{Error Detection versus Zero-Noise Extrapolation for Logical CCZ Magic in the
+[[8,3,2]] Code on Heavy-Hex and Trapped-Ion Processors}.
+\arx{2612.04259v2}. Proposition 1.
+
+\bibitem{bravyi} S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset and M. Howard.
+\emph{Simulation of quantum circuits by low-rank stabilizer decompositions}.
+\arx{1808.00128v2}. Theorem 5 and Corollaries 1 and 3.
+
+\bibitem{regula} B. Regula, K. Bu, R. Takagi and Z.-W. Liu.
+\emph{Benchmarking one-shot distillation in general quantum resource theories}.
+\arx{1909.11677v3}. Eq.~(2).
+\end{thebibliography}
+\endgroup
+
+\subhead{Contributions, review and reuse}
+Fable, an AI reviewer of an earlier manuscript, proposed the three-qubit pair,
+the conditional quarter-turn, the two CNOTs and a counting argument restricted
+to classical flags. Fable later assessed the revised draft as well. Subsequent
+AI-assisted work added the final $Z$ correction, the general lower bounds,
+derivations and computational checks. Codex assisted with the proof checks,
+revision, typesetting and accompanying verification program.
+
+The file \texttt{verify.py} checks the construction, the product Bell law and the
+rounding of both binomial designs using integer arithmetic. The lower bounds
+are analytic. The measurement plans are theoretical. No experimental data
+enter this work. This preprint has not undergone formal peer review.
+
+Kenny Choi, independent researcher\quad
+\href{https://orcid.org/0009-0005-0184-8323}{ORCID 0009-0005-0184-8323}
+
+{\small \textcopyright{} 2026 Kenny Choi. Original paper and documentation
+under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Original software under the MIT License. The archive specifies the scope
+of each license. Third-party material retains its own terms.}
+\end{document}

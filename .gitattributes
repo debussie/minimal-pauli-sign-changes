@@ -1,0 +1,7 @@
+# Keep the distributed archive checksums valid across working trees.
+companion/** -text
+*.pdf binary
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
+/README.md text eol=lf
+/CITATION.cff text eol=lf

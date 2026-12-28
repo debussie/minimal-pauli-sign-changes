@@ -1,0 +1,19 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint listed under preferred-citation when using this verifier."
+type: software
+title: "Verification code for Minimal Pauli sign changes for deterministic magic extraction"
+version: "1.0.0"
+license: MIT
+authors:
+  - family-names: "Choi"
+    given-names: "Kenny"
+    orcid: "https://orcid.org/0009-0005-0184-8323"
+preferred-citation:
+  type: generic
+  title: "Minimal Pauli sign changes for deterministic magic extraction"
+  version: "1.0.0"
+  authors:
+    - family-names: "Choi"
+      given-names: "Kenny"
+      orcid: "https://orcid.org/0009-0005-0184-8323"
+  notes: "Preprint v1.0.0 with companion archive. Original paper and documentation under CC BY 4.0."

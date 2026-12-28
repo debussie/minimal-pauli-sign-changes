@@ -1,0 +1,17 @@
+# Track the four root files and the verified Zenodo companion.
+/*
+!/.gitattributes
+!/.gitignore
+!/CITATION.cff
+!/README.md
+!/companion/
+/companion/*
+!/companion/CITATION.cff
+!/companion/LICENSE-MIT.txt
+!/companion/LICENSE.md
+!/companion/README.md
+!/companion/SHA256SUMS
+!/companion/researchdesk.sty
+!/companion/two-signs.pdf
+!/companion/two-signs.tex
+!/companion/verify.py
